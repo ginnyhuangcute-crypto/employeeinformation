@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<title>Employment Information — Haidilao</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang TC","PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;font-size:13px;color:#1a1a1a;background:#f0f2f5;min-height:100vh}
+.shell{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+.card{background:#fff;border-radius:10px;border:1px solid #ddd;padding:28px 32px}
+h1{font-size:16px;font-weight:bold;text-align:center;margin-bottom:3px}
+.subtitle{font-size:11px;color:#777;text-align:center;margin-bottom:6px;line-height:1.6}
+.gov-lang{text-align:center;color:#c00;font-size:10px;margin-bottom:18px}
+.notice{background:#e3f0fb;border:1px solid #378ADD;border-radius:6px;padding:10px 14px;font-size:11.5px;color:#1F3864;margin-bottom:18px;line-height:1.6}
+
+/* role section wrappers */
+.role-section{border-radius:10px;padding:4px 4px 16px;margin-bottom:20px;border:1.5px solid}
+.role-section.company{background:#F4F7FC;border-color:#1F3864}
+.role-section.employee{background:#FBF8F0;border-color:#B8860B}
+.role-hdr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:7px 7px 0 0;margin:-4px -4px 14px -4px}
+.role-section.company .role-hdr{background:#1F3864;color:#fff}
+.role-section.employee .role-hdr{background:#B8860B;color:#fff}
+.role-badge{font-size:10px;font-weight:bold;padding:2px 9px;border-radius:10px;background:rgba(255,255,255,.22);letter-spacing:.3px}
+.role-hdr .role-title{font-size:13px;font-weight:bold}
+.role-hdr .role-sub{font-size:10.5px;opacity:.85;margin-top:1px}
+.role-body{padding:0 12px}
+
+/* field table (reused inside role sections) */
+.ftable{border:1px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:14px;background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee}
+.frow:first-child{border-top:none}
+.frow.single{grid-template-columns:1fr}
+.fcell{padding:10px 14px;border-left:1px solid #eee}
+.fcell:first-child{border-left:none}
+.flabel{font-size:11px;font-weight:bold;color:#1F3864;line-height:1.5;margin-bottom:6px}
+.employee .flabel{color:#8a6200}
+.flabel .sub{font-weight:normal;color:#888;font-size:10px}
+.fnote{font-size:10px;color:#999;margin-top:4px;line-height:1.5}
+input[type=text],input[type=date],input[type=email],input[type=tel],select,textarea{width:100%;border:1px solid #ccc;border-radius:6px;padding:8px 10px;font-size:12.5px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#1F3864;box-shadow:0 0 0 2px rgba(31,56,100,.1)}
+.static-val{font-size:12.5px;color:#444;padding:8px 0}
+
+/* checkbox groups */
+.opt-list{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;cursor:pointer}
+.opt input{width:auto;margin-top:2px;accent-color:#1F3864;cursor:pointer;flex-shrink:0}
+.inline-input{display:inline-block;width:110px;margin:0 4px;vertical-align:middle}
+.day-grid{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:4px}
+
+/* legal paragraph blocks */
+.legal-block{margin-bottom:20px}
+.legal-block h3{font-size:11.5px;color:#1F3864;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #eee}
+.legal-p{font-size:11.5px;line-height:1.75;color:#333;margin-bottom:10px}
+.legal-p:last-child{margin-bottom:0}
+.legal-p.zh,.legal-p.es{color:#555}
+.blank-select{display:inline-block;width:auto;border:1px solid #1F3864;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:bold;color:#1F3864;background:#EBF0FA;cursor:pointer}
+
+/* availability grid */
+.avail-wrap{overflow-x:auto}
+table.avail{width:100%;border-collapse:collapse;min-width:620px}
+table.avail th,table.avail td{border:1px solid #ddd;padding:6px;text-align:center;font-size:10.5px}
+table.avail th{background:#FCF2DC;color:#8a6200;font-weight:bold;line-height:1.4}
+table.avail td input{padding:5px 4px;font-size:11px;text-align:center}
+
+/* signature */
+.sig-wrap{border:1px solid #ccc;border-radius:6px;overflow:hidden;background:#fff}
+canvas.sig{display:block;width:100%;height:80px;cursor:crosshair;background:#fff;touch-action:none}
+.sig-footer{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#f9f9f9;border-top:1px solid #eee}
+.sig-footer span{font-size:11px;color:#999}
+.sig-footer button{font-size:11px;padding:3px 10px;cursor:pointer;border:1px solid #bbb;background:#fff;border-radius:4px}
+.sig-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.sig-block{margin-bottom:0}
+
+.section-divider{border:none;border-top:2px solid #EBF0FA;margin:26px 0}
+.btn-row{display:flex;justify-content:center;gap:10px;margin-top:24px}
+button.btn{padding:11px 30px;border-radius:6px;font-size:13px;cursor:pointer;font-family:inherit;border:1px solid #1F3864;background:#1F3864;color:#fff;font-weight:bold}
+button.btn:hover{background:#163059}
+button.btn.ghost{background:#fff;color:#1F3864}
+button.btn.ghost:hover{background:#f5f7fb}
+
+/* step wizard */
+.prog-bar{display:flex;gap:3px;margin-bottom:20px}
+.prog-dot{flex:1;height:4px;border-radius:2px;background:#ddd}
+.prog-dot.active{background:#1F3864}
+.prog-dot.done{background:#1D9E75}
+.step{display:none}
+.step.active{display:block}
+
+/* read-only offer preview */
+.preview-card{border:1.5px solid #1F3864;border-radius:10px;background:#F4F7FC;margin-bottom:22px;overflow:hidden}
+.preview-hdr{background:#1F3864;color:#fff;padding:12px 16px}
+.preview-hdr .pv-title{font-size:13px;font-weight:bold}
+.preview-hdr .pv-sub{font-size:10.5px;opacity:.85;margin-top:2px}
+.preview-body{padding:14px 16px}
+.pv-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:7px 0;border-top:1px solid #dde5f2;font-size:12px}
+.pv-row:first-child{border-top:none}
+.pv-row .pv-label{color:#5a6b8c;font-weight:bold}
+.pv-row .pv-val{color:#1a1a1a}
+.pv-lock{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#8a95a8;margin-top:10px}
+
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .shell{max-width:100%;padding:0}
+  .card{border:none;padding:0}
+  .ftable,.sig-block,.role-section{break-inside:avoid}
+  .legal-block{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<div class="shell"><div class="card">
+
+<img src="data:image/png;base64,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" alt="Haidilao" style="height:44px;display:block;margin:0 auto 10px">
+<h1>Employment Information</h1>
+<div class="subtitle">员工雇佣信息 &nbsp;|&nbsp; Información de Empleo</div>
+<div class="gov-lang">English is the governing language. / 英文为主要语言。/ El inglés es el idioma oficial.</div>
+
+<div class="prog-bar no-print" id="prog"></div>
+
+<!-- ============================================================
+     STEP 0 — COMPANY / HR (editable). Clicking Next locks this
+     data into a read-only preview shown to the employee in Step 1.
+     ============================================================ -->
+<div class="step active" id="s0">
+
+<!-- ============================================================
+     SECTION 1 — COMPANY TO COMPLETE (offer terms)
+     ============================================================ -->
+<div class="role-section company">
+  <div class="role-hdr">
+    <span class="role-badge">COMPANY / 公司 / COMPAÑÍA</span>
+    <div>
+      <div class="role-title">Section 1 &middot; To Be Completed by Company / HR</div>
+      <div class="role-sub">公司 / 人资 填写：职位与薪酬条款 &nbsp;|&nbsp; Completado por la Compañía: términos del puesto y compensación</div>
+    </div>
+  </div>
+  <div class="role-body">
+
+  <div class="ftable">
+    <div class="frow">
+      <div class="fcell">
+        <div class="flabel">Entity Name: <span class="sub">公司名 / Nombre de la entidad</span></div>
+        <select id="entity-name" onchange="toggleEntityCustom()">
+          <option value="">— Select / 请选择 / Seleccione —</option>
+          <optgroup label="California">
+            <option>ZA8-HDL Management USA Corporation</option>
+            <option data-city="Arcadia, CA">LIK-Haidilao Catering (USA) Inc</option>
+            <option data-city="Irvine, CA">Y1A-Haidilao Restaurant California Inc</option>
+            <option data-city="Cupertino, CA">3TE-Haidilao Restaurant Group Inc</option>
+            <option data-city="City of Industry, CA">JPR-Haidilao Hot Pot Industry Inc</option>
+            <option data-city="Fremont, CA">7ES-Haidilao Hot Pot Fremont Inc</option>
+            <option data-city="Daly City, CA">IUG-Haidilao Hot Pot Daly City Inc</option>
+            <option data-city="San Diego, CA">IUC-Haidilao Hot Pot San Diego Inc</option>
+          </optgroup>
+          <optgroup label="New York">
+            <option data-city="Flushing, NY">Q9C-Haute Hotpots Corporation</option>
+          </optgroup>
+          <optgroup label="Washington">
+            <option data-city="Seattle, WA">0SY-Haidilao Hot Pot Seattle Inc</option>
+            <option data-city="Bellevue, WA">0TU-Haidilao Hot Pot Bellevue Inc</option>
+            <option data-city="Tukwila, WA">97A-Haidilao Hot Pot Bellevue Inc (DBA Southcenter)</option>
+          </optgroup>
+          <optgroup label="Texas">
+            <option data-city="Dallas, TX">RII-Haidilao Hot Pot Dallas Inc</option>
+            <option data-city="Katy, TX">RIQ-Haidilao Hot Pot Katy Inc</option>
+          </optgroup>
+          <optgroup label="Illinois">
+            <option data-city="Chicago, IL">RIP-Haidilao Hotpot Chicago Inc</option>
+          </optgroup>
+          <optgroup label="Arizona">
+            <option data-city="Arizona, AZ">HCA-Haidilao Hot Pot Arizona Inc</option>
+          </optgroup>
+          <optgroup label="Georgia">
+            <option data-city="Atlanta, GA">GGC-Haidilao Hot Pot GA Inc</option>
+          </optgroup>
+          <option value="__other__">Other / 其他 / Otro</option>
+        </select>
+        <input type="text" id="entity-name-custom" placeholder="Specify / 请填写 / Especifique" style="display:none;margin-top:6px">
+      </div>
+      <div class="fcell">
+        <div class="flabel">D.B.A.: <span class="sub">別名 / Nombre comercial</span></div>
+        <input type="text" id="dba-name" value="Haidilao Hot Pot">
+      </div>
+    </div>
+
+    <div class="frow">
+      <div class="fcell">
+        <div class="flabel">Department: <span class="sub">部門 / Departamento</span></div>
+        <input type="text" id="department">
+      </div>
+      <div class="fcell">
+        <div class="flabel">Position: <span class="sub">岗位 / Posición</span></div>
+        <select id="position" onchange="togglePositionCustom()">
+          <option value="">— Select / 请选择 / Seleccione —</option>
+          <optgroup label="To-go / 外带">
+            <option>9000-To-go / 外带 / Para llevar</option>
+            <option>9001-Catering / 外烩团餐 / Catering</option>
+          </optgroup>
+          <optgroup label="Office / 办公室">
+            <option>9100-Office / 办公室 / Oficina</option>
+          </optgroup>
+          <optgroup label="Administrative &amp; Management / 行政与管理">
+            <option>Administrative Assistant / 行政助理（文员）/ Asistente Administrativo</option>
+            <option>Storage Keeper / 库管 / Encargado de Almacen</option>
+            <option>FOH Manager / 前堂经理 / Gerente de Salon</option>
+            <option>BOH Manager / 后堂经理 / Gerente de Cocina</option>
+            <option>Shift Manager / 值班经理 / Gerente de Turno</option>
+          </optgroup>
+          <optgroup label="Server / 服务员">
+            <option>9200-Server / 服务员 / Mesero/a</option>
+            <option>9201-Server Lead / 服务担当 / Lider de meseros</option>
+          </optgroup>
+          <optgroup label="Front Desk / 门迎">
+            <option>9300-Front Desk / 门迎 / Recepcion</option>
+            <option>9301-Host Server / 门迎服务员 / Anfitrion/Recepcionista</option>
+            <option>9302-Greeter / 门迎 / Anfitrion de bienvenida</option>
+            <option>9304-Host Lead / 门迎担当 / Lider de anfitriones</option>
+          </optgroup>
+          <optgroup label="Kitchen / 厨房">
+            <option>9400-Kitchen-Cook / 厨房-厨师 / Cocina-Cocinero</option>
+            <option>9401-Kitchen-Prep / 厨房-配菜 / Cocina-Preparacion</option>
+            <option>9402-Kitchen-Meat / 厨房-切肉 / Cocina-Carnes</option>
+            <option>9403-Kitchen-Window / 厨房-出品传菜口 / Cocina-Ventanilla</option>
+            <option>9404-Kitchen-Fruit / 厨房-水果 / Cocina-Frutas</option>
+            <option>9405-Kitchen-Soup / 厨房-汤锅 / Cocina-Sopas</option>
+            <option>9408-Kitchen-Seafood / 厨房-海鲜 / Cocina-Mariscos</option>
+            <option>9409-Kitchen Lead / 厨房担当 / Lider de cocina</option>
+            <option>9410-Kitchen-Appetizer / 厨房-小吃 / Cocina-Entradas</option>
+            <option>9411-Kitchen-Initial Prep / 厨房-初加工 / Cocina-Prep inicial</option>
+          </optgroup>
+          <optgroup label="Custodian / 保洁员">
+            <option>9500-Custodian / 保洁员 / Conserje</option>
+            <option>9501-Custodian Lead / 保洁担当 / Lider de conserjes</option>
+          </optgroup>
+          <optgroup label="Sauce Bar / 调料台">
+            <option>9502-Sauce Bar / 调料台 / Barra de salsas</option>
+          </optgroup>
+          <optgroup label="Busser / 传菜员">
+            <option>9600-Busser / 传菜员收台员 / Ayudante de meseros</option>
+            <option>9601-Busser Lead / 传菜担当 / Lider de ayudantes</option>
+          </optgroup>
+          <optgroup label="Training / 培训">
+            <option>9700-Training / 培训 / Capacitacion</option>
+            <option>BOH Trainee / 后堂培训 / Aprendiz BOH</option>
+            <option>FOH Trainee / 前堂培训 / Aprendiz FOH</option>
+          </optgroup>
+          <optgroup label="Bar / 吧台">
+            <option>9800-Bar / 吧台 / Bar</option>
+            <option>9801-Bar Lead / 吧台担当 / Lider de bar</option>
+          </optgroup>
+          <optgroup label="Noodle / 捞面">
+            <option>9900-Noodle Server / 捞面 / Mesero de fideos</option>
+            <option>9901-Face Changer / 变脸 / Cambia caras</option>
+            <option>9902-Substitute / 换休 / Sustituto</option>
+          </optgroup>
+          <optgroup label="Dishwasher / 洗碗工">
+            <option>10000-Dishwasher / 洗碗工 / Lavaplatos</option>
+          </optgroup>
+          <option value="__other__">Other / 其他 / Otro (specify below)</option>
+        </select>
+        <input type="text" id="position-custom" placeholder="Specify title / 请填写 / Especifique" style="display:none;margin-top:6px">
+      </div>
+    </div>
+
+    <div class="frow">
+      <div class="fcell">
+        <div class="flabel">Hire Date: <span class="sub">入职日 / Fecha de contratación</span></div>
+        <input type="date" id="hire-date">
+      </div>
+      <div class="fcell">
+        <div class="flabel">Reporting Manager: <span class="sub">主管 / Gerente</span></div>
+        <input type="text" id="reporting-manager">
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">Work Location: <span class="sub">工作城市 / Ubicación de trabajo</span></div>
+        <input type="text" id="work-location">
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">Wage: <span class="sub">薪水 / Salario</span></div>
+        <div style="padding:12px;background:#f7f9fc;border-left:3px solid #1F3864;border-radius:0 6px 6px 0">
+          <div class="flabel" style="margin-bottom:6px">Pay Rate &amp; Basis <span class="sub">薪资及周期 / Salario y Base</span></div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span>$</span>
+            <input type="text" id="wage-amount" placeholder="0.00" style="max-width:90px">
+            <select id="wage-basis" style="max-width:160px">
+              <option value="">Period / 周期 / Periodo</option>
+              <option>Hourly / 时薪 / Por hora</option>
+              <option>Weekly / 周薪 / Semanal</option>
+              <option>Bi-Weekly / 双周薪 / Quincenal</option>
+              <option>Monthly / 月薪 / Mensual</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">&nbsp;</div>
+        <p class="legal-p" style="margin-bottom:6px">Your compensation will be paid on a <select class="blank-select" id="pay-freq" onchange="syncPayFreq()"><option value="weekly">weekly</option><option value="biweekly">biweekly</option></select> basis via direct deposit or check. It is subject to standard payroll deductions and applicable tax withholdings.</p>
+        <p class="legal-p zh" style="margin-bottom:6px">您的薪酬将按<span id="pf-zh">每周</span>通过直接存款或支票方式支付，并需按规定扣除标准工资项目及相关税款。</p>
+        <p class="legal-p es" style="margin-bottom:0">Su compensación se pagará de manera <span id="pf-es">semanal</span> mediante depósito directo o cheque. Está sujeta a deducciones estándar de nómina y a las retenciones fiscales correspondientes.</p>
+      </div>
+    </div>
+
+    <div class="frow">
+      <div class="fcell" style="grid-column:1 / -1">
+        <div class="flabel">Tipped: <span class="sub">小费 / Propina:</span></div>
+        <div class="opt-list">
+          <label class="opt"><input type="radio" name="tipped" value="yes" onchange="toggleTippedReveal()">Yes <span class="sub">有 / Si</span></label>
+          <label class="opt"><input type="radio" name="tipped" value="no" onchange="toggleTippedReveal()">No <span class="sub">无 / No</span></label>
+        </div>
+        <div id="tipped-reveal" style="display:none;margin-top:12px;padding:14px;background:#f7f9fc;border-left:3px solid #1F3864;border-radius:0 6px 6px 0">
+          <div style="margin-bottom:10px;padding:8px 12px;background:#FFF3CD;border:1px solid #e6b800;border-radius:6px;font-size:11.5px;color:#7d4e00">
+            &#9888; <strong>Action Required / 需要操作 / Acción Requerida</strong> — Employee must sign the <strong>Tip Pool Policy</strong> before or on the effective date.<br>
+            <span style="font-size:10px">员工须在生效日当天或之前签署《小费分配政策》。/ El empleado debe firmar la Política de Distribución de Propinas.</span>
+          </div>
+          <div class="flabel" style="margin-bottom:6px">Tip Credit Position? <span class="sub">Tip Credit崗位? / ¿Puesto con Crédito de Propina?</span></div>
+          <select id="tip-credit" onchange="toggleTipCredit()" style="max-width:220px">
+            <option value="">— Select / 请选择 / Seleccione —</option>
+            <option value="yes">Yes / 是 / Si</option>
+            <option value="no">No / 否 / No</option>
+          </select>
+          <div id="tip-credit-detail" style="display:none;margin-top:10px;padding:10px;background:#fffde7;border-radius:6px">
+            <div style="font-size:11px;margin-bottom:6px;color:#555">Hourly Cash Wage + Tip Credit Amount / 时薪现金工资 + Tip Credit金额 / Salario en efectivo + Crédito de propina</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <span style="font-size:12px">Cash $</span><input type="text" id="tip-cash-wage" placeholder="0.00" style="max-width:75px">
+              <span style="font-size:12px">+ Credit $</span><input type="text" id="tip-credit-amt" placeholder="0.00" style="max-width:75px">
+              <span style="font-size:11px;color:#888">/hr</span>
+            </div>
+          </div>
+          <div id="tip-credit-warn" style="display:none;margin-top:10px;padding:10px;background:#ffe0e0;border:1px solid #c00;border-radius:6px;font-size:11.5px;color:#c00">
+            &#9888; Tip Credit is only applicable at stores: RIQ, RIP, HCA, Q9C, GGC.<br>
+            <span style="font-size:10px;color:#a00">Tip Credit 仅适用于：RIQ、RIP、HCA、Q9C、GGC。/ Solo aplica en: RIQ, RIP, HCA, Q9C, GGC.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">FLSA Status <span class="sub">雇佣状态 / Estado FLSA</span></div>
+        <div class="opt-list">
+          <label class="opt"><input type="radio" name="flsa" value="exempt">Exempt <span class="sub">豁免 / Exento</span></label>
+          <label class="opt"><input type="radio" name="flsa" value="nonexempt">Non-Exempt <span class="sub">非豁免 / No exento</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">Employee Status <span class="sub">员工状态 / Estado del Empleado</span></div>
+        <div class="opt-list">
+          <label class="opt"><input type="radio" name="emp-status" value="fulltime">Full-Time, 30+ hours/week <span class="sub">全职，一周超过30小时 / Tiempo completo, mas de 30horas/semana</span></label>
+          <label class="opt"><input type="radio" name="emp-status" value="parttime">Part-Time, 20 hours/week <span class="sub">兼职，一周20小时 / Tiempo parcial, 20 horas/semana</span></label>
+          <label class="opt"><input type="radio" name="emp-status" value="variable">Variable <span class="sub">多变型，工时不定 / Variable, no horario fijo</span></label>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /ftable -->
+  </div>
+</div><!-- /role-section company -->
+
+<!-- ============ COMPANY SIGNATURE (locked into preview on Next) ============ -->
+<div class="role-section company">
+  <div class="role-hdr">
+    <span class="role-badge">COMPANY / 公司 / COMPAÑÍA</span>
+    <div><div class="role-title">Company&rsquo;s Authorized Agent</div></div>
+  </div>
+  <div class="role-body">
+  <div class="sig-block">
+    <div class="sig-row" style="margin-bottom:12px">
+      <div><label style="font-size:11px;color:#777">Print Name / 打印姓名 / Nombre en letra de molde</label><input type="text" id="pn-company" placeholder="Full name"></div>
+      <div><label style="font-size:11px;color:#777">Position / Title / 职务 / Puesto</label><input type="text" id="pos-company" placeholder="e.g. HR Manager"></div>
+    </div>
+    <div class="sig-wrap"><canvas class="sig" id="sig-company" height="80"></canvas>
+      <div class="sig-footer no-print"><span id="sig-status-company">Draw signature here / 请在此签名 / Firme aquí</span><button onclick="clearSig('company')">Clear</button></div>
+    </div>
+    <div class="sig-row">
+      <div><label style="font-size:11px;color:#777">Signature / 签名 / Firma</label><div style="font-size:10.5px;color:#aaa;margin-top:2px">(drawn above)</div></div>
+      <div><label style="font-size:11px;color:#777">Date / 日期 / fecha</label><input type="date" id="dt-company"></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="notice no-print" style="background:#FFF3CD;border-color:#e6b800;color:#7d4e00">Once you click Next, the section above becomes a read-only offer summary for the employee — it can no longer be edited from this screen. 点击「下一步」后，以上内容将转为只读的录用条件摘要提供给员工查看，员工端将无法在此页面修改。</div>
+
+<div class="btn-row no-print"><button class="btn" onclick="goToStep1()">Next: Employee Section &#8594;</button></div>
+
+</div><!-- /step s0 -->
+
+<!-- ============================================================
+     STEP 1 — EMPLOYEE VIEW: read-only offer preview + employee
+     section + legal text + signatures
+     ============================================================ -->
+<div class="step" id="s1">
+
+<div class="preview-card" id="offer-preview">
+  <div class="preview-hdr">
+    <div class="pv-title">Your Offer Details &nbsp;/&nbsp; 您的录用条件 &nbsp;/&nbsp; Detalles de su Oferta</div>
+    <div class="pv-sub">Completed by Haidilao HR &#183; Read-only &nbsp;|&nbsp; 由海底捞人资填写 &#183; 只读 &nbsp;|&nbsp; Completado por RR.HH. &#183; Solo lectura</div>
+  </div>
+  <div class="preview-body" id="offer-preview-body"><!-- filled by buildCompanyPreview() --></div>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — EMPLOYEE TO COMPLETE (personal info confirmation)
+     ============================================================ -->
+<div class="role-section employee">
+  <div class="role-hdr">
+    <span class="role-badge">EMPLOYEE / 员工 / EMPLEADO</span>
+    <div>
+      <div class="role-title">Section 2 &middot; To Be Completed by Employee</div>
+      <div class="role-sub">员工填写：个人资料确认、工作时间与可上班时间 &nbsp;|&nbsp; Completado por el Empleado: datos personales, horario y disponibilidad</div>
+    </div>
+  </div>
+  <div class="role-body">
+
+  <div class="ftable">
+    <div class="frow">
+      <div class="fcell">
+        <div class="flabel">Legal Name: <span class="sub">证件名 / Nombre legal</span></div>
+        <input type="text" id="legal-name">
+      </div>
+      <div class="fcell">
+        <div class="flabel">Preferred Name: <span class="sub">別名 / Nombre Preferido</span></div>
+        <input type="text" id="preferred-name">
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">Employee Address: <span class="sub">地址 / dirección del empleado</span></div>
+        <input type="text" id="emp-address1" placeholder="Address Line 1 / 地址第一行 / Dirección línea 1" style="margin-bottom:8px">
+        <input type="text" id="emp-address2" placeholder="Address Line 2 (optional) / 地址第二行（选填）/ Dirección línea 2 (opcional)" style="margin-bottom:8px">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px">
+          <input type="text" id="emp-city" placeholder="City / 城市 / Ciudad">
+          <input type="text" id="emp-state" placeholder="State / 州 / Estado">
+          <input type="text" id="emp-zip" placeholder="Zip Code / 邮编 / Código postal">
+        </div>
+      </div>
+    </div>
+
+    <div class="frow">
+      <div class="fcell">
+        <div class="flabel">Employee DOB: <span class="sub">生日 / Cumpleaños</span></div>
+        <input type="date" id="emp-dob">
+      </div>
+      <div class="fcell">
+        <div class="flabel">Employee Phone #: <span class="sub">电话 / número de teléfono</span></div>
+        <input type="tel" id="emp-phone">
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">Employee Email: <span class="sub">电子邮箱 / correo electrónico</span></div>
+        <input type="email" id="emp-email">
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <div class="flabel">Availability <span class="sub">可上班时间 / Disponibilidad</span></div>
+        <label class="opt" style="margin-bottom:10px">
+          <input type="checkbox" id="avail-allday" onchange="toggleAllDay()">
+          Available All Day, Every Day <span class="sub">全天候，每天均可 / Disponible todo el día, todos los días</span>
+        </label>
+        <div class="avail-wrap">
+          <table class="avail">
+            <tr>
+              <th></th>
+              <th>Monday<br>周一 Lunes</th>
+              <th>Tuesday<br>周二 Martes</th>
+              <th>Wednesday<br>周三 Miércoles</th>
+              <th>Thursday<br>周四 Jueves</th>
+              <th>Friday<br>周五 Viernes</th>
+              <th>Saturday<br>周六 Sábado</th>
+              <th>Sunday<br>周日 Domingo</th>
+            </tr>
+            <tr>
+              <td style="font-weight:bold;color:#8a6200">From<br><span style="font-weight:normal;font-size:9px;color:#999">從 Desde<br>(hh:mm am/pm)</span></td>
+              <td><input type="text" class="avail-from" id="avail-mon-from" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-from" id="avail-tue-from" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-from" id="avail-wed-from" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-from" id="avail-thu-from" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-from" id="avail-fri-from" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-from" id="avail-sat-from" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-from" id="avail-sun-from" placeholder="e.g. 2:00pm"></td>
+            </tr>
+            <tr>
+              <td style="font-weight:bold;color:#8a6200">To<br><span style="font-weight:normal;font-size:9px;color:#999">至 Hasta<br>(hh:mm am/pm)</span></td>
+              <td><input type="text" class="avail-to" id="avail-mon-to" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-to" id="avail-tue-to" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-to" id="avail-wed-to" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-to" id="avail-thu-to" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-to" id="avail-fri-to" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-to" id="avail-sat-to" placeholder="e.g. 2:00pm"></td>
+              <td><input type="text" class="avail-to" id="avail-sun-to" placeholder="e.g. 2:00pm"></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="frow single">
+      <div class="fcell">
+        <p class="legal-p" style="margin-bottom:6px">You are allowed to take a non-paid 30-minute meal period. You may be asked to perform over time after scheduled hour.</p>
+        <p class="legal-p zh" style="margin-bottom:6px">您可以享有一个无薪三十分钟的用餐时间。 在要求下，您将有可能需要加班。</p>
+        <p class="legal-p es" style="margin-bottom:0">Se le permite tomar un período de comida no pagado de 30 minutos. Es posible que se le solicite realizar over time después de la hora programada.</p>
+      </div>
+    </div>
+  </div><!-- /ftable -->
+  </div>
+</div><!-- /role-section employee -->
+
+<hr class="section-divider">
+
+<!-- ============ LEGAL TEXT — ENGLISH (read by both parties) ============ -->
+<div class="legal-block">
+<p class="legal-p">Your employment with Haidilao is at-will, meaning that it is not for a specified period and that the employment relationship may be terminated at any time with or without cause or notice, by the employee or the Company. Nothing in this letter creates a contractual guarantee of continued employment and any representations to the contrary are unauthorized and not valid unless in writing and signed by the Human Resources Manager or Direct Manager.</p>
+<p class="legal-p">This offer is contingent upon: a) Completion of the I-9 form with acceptable documentation. Haidilao is required by law to verify the identity and work authorization of all newly hired employees in accordance with the Immigration Reform and Control Act (IRCA). You are required to complete the I-9 Form within three business days of beginning of your employment. You will need to supply acceptable documentation as noted on I-9 Form for your identity and work authorization. A blank I-9 Form is attached for your information. b) Acceptance of the Company&rsquo;s Dispute Resolution Agreement and Confidentiality and Non-Disclosure Agreement.</p>
+<p class="legal-p">For candidates applying for the following positions, in addition to a) and b) above, your offer is also contingent upon successful completion of a post-offer background check: Administrative Assistant, Storage Keeper, Manager positions and all Company Headquarter positions.</p>
+<p class="legal-p">You are entitled to participate in the existing benefit plan that is applicable to your position under the terms set forth by Haidilao in accordance with federal, state, and local laws. Haidilao reserves the right to change the benefit plan at any time and will provide updated information to employees with reasonable notice.</p>
+<p class="legal-p">The terms and conditions of your employment will also be governed by the Company&rsquo;s workplace and personnel policies and practices. Upon hire, you will be required to read and sign an acknowledgement of receipt of the Employee Handbook, any applicable state supplement, and the Company&rsquo;s Mutual Agreement to Arbitrate. You will be required to adhere to all Company policies, as found in the Employee Handbook and as may otherwise be set forth by the Company, at all times as a condition of employment. The Company reserves the right to modify the compensation or benefits arrangements described in this letter or otherwise maintained by the Company, and reserves the right to modify your position or duties to meet business needs and to use its discretion in deciding on appropriate discipline in accordance with federal, state, and local laws.</p>
+<p class="legal-p">The Company is an equal opportunity employer that abides by all federal, state, and local laws and ordinances. The Company expects all its employees to abide by all federal, state, and local laws related to employment at the Company.</p>
+<p class="legal-p">Please indicate your acceptance of our offer by signing below. If you have any questions about this offer, you may contact Haidilao Human Resource Department in writing at us.hr@haidilao.com. We look forward to having you as part of our team and believe you will find this opportunity both challenging and rewarding.</p>
+</div>
+
+<!-- ============ LEGAL TEXT — CHINESE ============ -->
+<div class="legal-block">
+<p class="legal-p zh">与海底捞的雇佣关系是「自由僱傭」的，这意味着它没有特定期限，雇佣关系可随时由员工或公司在没有原因或通知的情况下终止。此信函中的任何内容均不构成继续雇佣的合同保证，任何相反的陈述均未授权，除非由人力资源经理或直接经理书面签字方为有效。</p>
+<p class="legal-p zh">此录用提议的条件包括： a) 完成I-9表格并提供可接受的文件。根据《移民改革和控制法》（IRCA），海底捞依法要求验证所有新雇员工的身份和工作授权。您需在入职后的三个工作日内完成I-9表格。您需要提供I-9表格上所列的可接受文件，以证明您的身份和工作授权。附件中提供了空白I-9表格供您参考。 b) 接受公司的争议解决协议以及保密和不披露协议。</p>
+<p class="legal-p zh">对于申请以下职位的候选人，除了以上a）和b）要求外，您的录用还取决于通过录用后的背景调查：行政助理、仓库管理员、管理职位以及所有公司总部职位。</p>
+<p class="legal-p zh">根据联邦、州和地方法律规定，您有权参与适用于您职位的现有福利计划。海底捞保留随时更改福利计划的权利，并会在合理时间内向员工提供更新信息。</p>
+<p class="legal-p zh">您的雇佣条款和条件还将受公司工作场所及人员政策和惯例的约束。入职后，您将被要求阅读并签署员工手册、任何适用的州补充说明，以及公司的仲裁协议的确认书。您需要在整个雇佣期间遵守员工手册中的所有公司政策以及公司可能另行规定的其他政策，遵守这些政策是雇佣的必要条件。公司保留修改本信中描述的薪酬或福利安排的权利，也保留根据业务需要修改您的职位或职责的权利，并将依照联邦、州和地方法律自行决定适当的纪律措施。</p>
+<p class="legal-p zh">公司是一家遵守所有联邦、州和地方法律和条例的平等就业机会雇主。公司期望所有员工都遵守与公司就业相关的所有联邦、州和地方法律。</p>
+<p class="legal-p zh">请在下方签字以表示您接受我们的录用提议。如果您对本录用提议有任何疑问，您可以通过书面形式联系海底捞人力资源部门，电子邮箱是us.hr@haidilao.com。我们期待您加入我们的团队，并相信您会发现这个机会充满挑战且富有回报。</p>
+</div>
+
+<!-- ============ LEGAL TEXT — SPANISH ============ -->
+<div class="legal-block">
+<p class="legal-p es">El empleo con Haidilao es a voluntad, lo que significa que no es por un período específico y que la relación laboral puede ser terminada en cualquier momento, con o sin causa o aviso, por parte del empleado o de la Compañía. Nada en esta carta crea una garantía contractual de empleo continuo y cualquier representación contraria no está autorizada y no es válida a menos que esté por escrito y firmada por el Gerente de Recursos Humanos o el Gerente Directo.</p>
+<p class="legal-p es">Esta oferta está condicionada a: a) La finalización del formulario I-9 con la documentación aceptable. Haidilao está obligado por ley a verificar la identidad y autorización de trabajo de todos los empleados recién contratados de acuerdo con la Ley de Reforma y Control de Inmigración (IRCA). Se le requiere completar el Formulario I-9 dentro de los tres días hábiles posteriores al inicio de su empleo. Deberá proporcionar la documentación aceptable según lo señalado en el Formulario I-9 para su identidad y autorización de trabajo. Se adjunta un formulario I-9 en blanco para su información. b) Aceptación del Acuerdo de Resolución de Disputas de la Compañía y del Acuerdo de Confidencialidad y No Divulgación.</p>
+<p class="legal-p es">Para los candidatos que soliciten los siguientes puestos, además de los puntos a) y b) anteriores, su oferta también está condicionada a la finalización exitosa de una verificación de antecedentes posterior a la oferta: Asistente Administrativo, Almacenista, puestos de Gerente y todos los puestos en la Sede de la Compañía.</p>
+<p class="legal-p es">Tiene derecho a participar en el plan de beneficios existente que sea aplicable a su puesto, bajo los términos establecidos por Haidilao de acuerdo con las leyes federales, estatales y locales. Haidilao se reserva el derecho de cambiar el plan de beneficios en cualquier momento y proporcionará la información actualizada a los empleados con un aviso razonable.</p>
+<p class="legal-p es">Los términos y condiciones de su empleo también estarán regidos por las políticas y prácticas laborales y de personal de la Compañía. Al ser contratado, se le pedirá que lea y firme un reconocimiento de recibo del Manual del Empleado, cualquier suplemento estatal aplicable, y el Acuerdo Mutuo de Arbitraje de la Compañía. Se le requerirá que cumpla con todas las políticas de la Compañía, tal como se indica en el Manual del Empleado y según lo establecido por la Compañía, en todo momento como una condición de su empleo. La Compañía se reserva el derecho de modificar la compensación o los arreglos de beneficios descritos en esta carta o mantenidos por la Compañía, y también se reserva el derecho de modificar su puesto o funciones para satisfacer las necesidades del negocio y utilizar su discreción para decidir sobre la disciplina adecuada de acuerdo con las leyes federales, estatales y locales.</p>
+<p class="legal-p es">La Compañía es un empleador que ofrece igualdad de oportunidades y que cumple con todas las leyes y ordenanzas federales, estatales y locales. La Compañía espera que todos sus empleados cumplan con todas las leyes federales, estatales y locales relacionadas con el empleo en la Compañía.</p>
+<p class="legal-p es">Indique su aceptación de nuestra oferta firmando a continuación. Si tiene alguna pregunta sobre esta oferta, puede comunicarse con el Departamento de Recursos Humanos de Haidilao por escrito al correo electrónico us.hr@haidilao.com. Esperamos tenerlo como parte de nuestro equipo y creemos que encontrará esta oportunidad tanto desafiante como gratificante.</p>
+</div>
+
+<hr class="section-divider">
+
+<!-- ============ ACKNOWLEDGMENT ============ -->
+<div class="legal-block">
+<p class="legal-p" style="font-weight:bold">I have read and understood the provisions of the employment and terms specified in this sheet. I enter into this agreement voluntarily, with full knowledge of its effect. I understand that my employment with Haidilao Hot Pot is considered at will, meaning that either the company or I may terminate this employment relationship at any time with or without cause or notice. This offer letter does not create an employee contract, expressed, implied or otherwise, and does not alter the &ldquo;at will&rdquo; employment relationship of the employer and employee.</p>
+<p class="legal-p zh" style="font-weight:bold">我已阅读并理解本表中指定的雇用条款和条款。 在完全了解其效力的情况下，我自愿签署此协议。 我了解我在海底捞火锅的工作是「自由雇佣」的，这意味着公司或我可以在有或没有理由或通知的情况下随时终止这种雇佣关系。 此文件不会以明示，暗示或其他方式创建员工合同，也不会更改雇主和员工的「自由雇佣」关系。</p>
+<p class="legal-p es" style="font-weight:bold">He leído y entiendo las disposiciones del empleo y los términos especificados en esta hoja. Entro en este acuerdo voluntariamente, con pleno conocimiento de su efecto. Entiendo que mi empleo con Haidilao Hot Pot se considera a voluntad, lo que significa que la compañía o yo podemos terminar esta relación laboral en cualquier momento con o sin causa o aviso. Esta carta de oferta no crea un contrato de empleado, expreso, implícito o de otro tipo, y no altera la relación laboral &ldquo;a voluntad&rdquo; del empleador y el empleado.</p>
+</div>
+
+<!-- ============ EMPLOYEE SIGNATURE ============ -->
+<div class="role-section employee">
+  <div class="role-hdr">
+    <span class="role-badge">EMPLOYEE / 员工 / EMPLEADO</span>
+    <div><div class="role-title">Employee&rsquo;s Name &amp; Signature</div></div>
+  </div>
+  <div class="role-body">
+  <div class="sig-block">
+    <input type="text" id="employee-name" placeholder="Full legal name" style="margin-bottom:14px">
+    <div class="sig-wrap"><canvas class="sig" id="sig-employee" height="80"></canvas>
+      <div class="sig-footer no-print"><span id="sig-status-employee">Draw signature here / 请在此签名 / Firme aquí</span><button onclick="clearSig('employee')">Clear</button></div>
+    </div>
+    <div class="sig-row">
+      <div><label style="font-size:11px;color:#777">Signature / 签名 / Firma</label><div style="font-size:10.5px;color:#aaa;margin-top:2px">(drawn above)</div></div>
+      <div><label style="font-size:11px;color:#777">Date / 日期 / fecha</label><input type="date" id="dt-employee"></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="btn-row no-print">
+  <button class="btn ghost" onclick="goToStep0()">&#8592; Back (HR only)</button>
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+</div><!-- /step s1 -->
+
+</div></div>
+
+<script>
+function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+function radVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'';}
+function checkedList(name){return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value);}
+
+function entityLabel(){
+  const sel=v('entity-name');
+  if(sel==='__other__') return v('entity-name-custom')||'&mdash;';
+  return sel||'';
+}
+function positionLabel(){
+  const sel=v('position');
+  if(sel==='__other__') return v('position-custom')||'&mdash;';
+  return sel||'';
+}
+function wageLabel(){
+  const amt=v('wage-amount')||'—';
+  const basis=v('wage-basis')||'—';
+  return '$ '+amt+' &nbsp;&middot;&nbsp; '+basis;
+}
+function tippedLabel(){
+  const t=radVal('tipped');
+  if(t==='no') return 'No / 否 / No';
+  if(t==='yes'){
+    const tc=v('tip-credit');
+    if(tc==='yes'){
+      const cash=v('tip-cash-wage')||'—';
+      const credit=v('tip-credit-amt')||'—';
+      return 'Yes / 是 / Si &mdash; Tip Credit: Cash $'+cash+'/hr + Credit $'+credit+'/hr';
+    }
+    if(tc==='no') return 'Yes / 是 / Si &mdash; Tip Credit: No / 否 / No';
+    return 'Yes / 是 / Si';
+  }
+  return '';
+}
+
+const FLSA_LABEL={exempt:'Exempt / 豁免 / Exento',nonexempt:'Non-Exempt / 非豁免 / No exento'};
+const EMPSTATUS_LABEL={
+  fulltime:'Full-Time, 30+ hours/week / 全职，一周超过30小时 / Tiempo completo, mas de 30horas/semana',
+  parttime:'Part-Time, 20 hours/week / 兼职，一周20小时 / Tiempo parcial, 20 horas/semana',
+  variable:'Variable / 多变型，工时不定 / Variable, no horario fijo'
+};
+
+function pvRow(label, val){
+  return '<div class="pv-row"><div class="pv-label">'+label+'</div><div class="pv-val">'+(val||'&mdash;')+'</div></div>';
+}
+
+function signatureImg(id){
+  const st=canvases[id];
+  if(!st || !st.has) return '<span style="color:#c00">Not yet signed / 尚未簽名</span>';
+  return '<img src="'+st.c.toDataURL('image/png')+'" style="max-height:60px;background:#fff;border:1px solid #ddd;border-radius:4px;padding:2px">';
+}
+
+function buildCompanyPreview(){
+  let html='';
+  html+=pvRow('Entity Name / 公司名 / Nombre de la entidad', entityLabel());
+  html+=pvRow('D.B.A. / 別名 / Nombre comercial', v('dba-name'));
+  html+=pvRow('Department / 部門 / Departamento', v('department'));
+  html+=pvRow('Position / 岗位 / Posición', positionLabel());
+  html+=pvRow('Hire Date / 入职日 / Fecha de contratación', v('hire-date'));
+  html+=pvRow('Reporting Manager / 主管 / Gerente', v('reporting-manager'));
+  html+=pvRow('Work Location / 工作城市 / Ubicación de trabajo', v('work-location'));
+  html+=pvRow('Wage / 薪水 / Salario', wageLabel());
+  html+=pvRow('Pay Frequency / 发薪频率 / Frecuencia de pago', document.getElementById('pay-freq').value==='weekly'?'Weekly / 每周 / Semanal':'Biweekly / 每两周 / Quincenal');
+  html+=pvRow('Tipped / 小费 / Propina', tippedLabel());
+  html+=pvRow('FLSA Status / 雇佣状态 / Estado FLSA', FLSA_LABEL[radVal('flsa')]);
+  html+=pvRow('Employee Status / 员工状态 / Estado del Empleado', EMPSTATUS_LABEL[radVal('emp-status')]);
+  html+=pvRow('Signed By (Print Name) / 簽署人姓名 / Nombre del firmante', v('pn-company'));
+  html+=pvRow('Signer Position / Title / 簽署人職務 / Puesto del firmante', v('pos-company'));
+  html+=pvRow('Company Signature / 公司簽名 / Firma de la Compañía', signatureImg('company'));
+  html+=pvRow('Company Signature Date / 公司簽名日期 / Fecha de firma', v('dt-company'));
+
+  document.getElementById('offer-preview-body').innerHTML=html;
+}
+
+const TOTAL_STEPS=2;
+function renderProg(step){
+  const box=document.getElementById('prog');
+  box.innerHTML='';
+  for(let i=0;i<TOTAL_STEPS;i++){
+    const d=document.createElement('div');
+    d.className='prog-dot'+(i<step?' done':(i===step?' active':''));
+    box.appendChild(d);
+  }
+}
+function goToStep1(){
+  buildCompanyPreview();
+  document.getElementById('s0').classList.remove('active');
+  document.getElementById('s1').classList.add('active');
+  renderProg(1);
+  sizeCanvas('employee');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goToStep0(){
+  document.getElementById('s1').classList.remove('active');
+  document.getElementById('s0').classList.add('active');
+  renderProg(0);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleEntityCustom(){
+  const sel=document.getElementById('entity-name').value;
+  document.getElementById('entity-name-custom').style.display = sel==='__other__' ? 'block' : 'none';
+  if(document.getElementById('tip-credit').value) toggleTipCredit();
+
+  const code=sel.split('-')[0];
+  const payFreq=document.getElementById('pay-freq');
+  payFreq.value = (code==='Q9C') ? 'weekly' : 'biweekly';
+  syncPayFreq();
+
+  // Entity option carries its city via data-city — no longer parsed from the label text
+  const opt=document.getElementById('entity-name').selectedOptions[0];
+  const city=opt ? opt.dataset.city : '';
+  if(city){
+    document.getElementById('work-location').value=city;
+  }
+}
+function togglePositionCustom(){
+  const sel=document.getElementById('position').value;
+  document.getElementById('position-custom').style.display = sel==='__other__' ? 'block' : 'none';
+}
+function toggleTippedReveal(){
+  const v=document.querySelector('input[name="tipped"]:checked');
+  document.getElementById('tipped-reveal').style.display = (v && v.value==='yes') ? 'block' : 'none';
+}
+const TIP_CREDIT_STORES=['RIQ','RIP','HCA','Q9C','GGC'];
+function toggleTipCredit(){
+  const tc=document.getElementById('tip-credit').value;
+  document.getElementById('tip-credit-detail').style.display = tc==='yes' ? 'block' : 'none';
+  const entity=document.getElementById('entity-name').value||'';
+  const code=entity.split('-')[0];
+  const warn=document.getElementById('tip-credit-warn');
+  warn.style.display = (tc==='yes' && entity && !TIP_CREDIT_STORES.includes(code)) ? 'block' : 'none';
+}
+
+function normalizeTime(raw){
+  if(!raw) return '';
+  let s=raw.trim().toLowerCase().replace(/\s+/g,'').replace(/\./g,'');
+  let meridiem=null;
+  if(/am$/.test(s)){meridiem='am';s=s.replace(/am$/,'');}
+  else if(/pm$/.test(s)){meridiem='pm';s=s.replace(/pm$/,'');}
+  s=s.replace(/[^0-9:]/g,'');
+  if(!s) return raw; // unparseable — leave untouched rather than silently wiping input
+  let h,m;
+  if(s.includes(':')){
+    const parts=s.split(':');
+    h=parseInt(parts[0],10); m=parseInt(parts[1],10);
+    if(isNaN(m)) m=0;
+  } else if(s.length<=2){
+    h=parseInt(s,10); m=0;
+  } else {
+    m=parseInt(s.slice(-2),10);
+    h=parseInt(s.slice(0,-2),10);
+  }
+  if(isNaN(h)||isNaN(m)||m>59) return raw;
+  if(meridiem===null){
+    if(h>=13&&h<=23){meridiem='pm';h-=12;}
+    else if(h===0){meridiem='am';h=12;}
+    else if(h===12){meridiem='pm';}
+    else if(h>=1&&h<=11){meridiem='am';}
+    else return raw;
+  }
+  if(h===0) h=12;
+  if(h>12) h-=12;
+  if(h<1||h>12) return raw;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' '+meridiem;
+}
+function bindTimeAutoFormat(){
+  document.querySelectorAll('.avail-from, .avail-to').forEach(el=>{
+    el.addEventListener('blur', e=>{ e.target.value = normalizeTime(e.target.value); });
+  });
+}
+
+function toggleAllDay(){
+  const on=document.getElementById('avail-allday').checked;
+  document.querySelectorAll('.avail-from').forEach(el=>{el.value = on ? '12:00 am' : ''; el.disabled = on;});
+  document.querySelectorAll('.avail-to').forEach(el=>{el.value = on ? '11:59 pm' : ''; el.disabled = on;});
+}
+
+function syncPayFreq(){
+  const v=document.getElementById('pay-freq').value;
+  document.getElementById('pf-zh').textContent = v==='weekly' ? '每周' : '每两周';
+  document.getElementById('pf-es').textContent = v==='weekly' ? 'semanal' : 'quincenal';
+}
+
+const canvases={};
+function initCanvas(id){
+  const c=document.getElementById('sig-'+id);if(!c)return;
+  const ctx=c.getContext('2d');
+  canvases[id]={c,ctx,down:false,has:false,sized:false};
+  function pt(e){const b=c.getBoundingClientRect();const src=e.touches?e.touches[0]:e;return{x:src.clientX-b.left,y:src.clientY-b.top};}
+  function dn(e){e.preventDefault();const p=pt(e);canvases[id].down=true;ctx.beginPath();ctx.moveTo(p.x,p.y);}
+  function mv(e){e.preventDefault();if(!canvases[id].down)return;const p=pt(e);ctx.lineTo(p.x,p.y);ctx.stroke();canvases[id].has=true;const st=document.getElementById('sig-status-'+id);if(st)st.textContent='Signed / 已签名 / Firmado';}
+  function up(e){e.preventDefault();canvases[id].down=false;}
+  c.addEventListener('mousedown',dn);c.addEventListener('mousemove',mv);c.addEventListener('mouseup',up);c.addEventListener('mouseleave',up);
+  c.addEventListener('touchstart',dn,{passive:false});c.addEventListener('touchmove',mv,{passive:false});c.addEventListener('touchend',up,{passive:false});
+  sizeCanvas(id);
+}
+function sizeCanvas(id){
+  const st=canvases[id];
+  if(!st || st.sized) return;
+  const w=st.c.offsetWidth;
+  if(!w) return; // still hidden (e.g. inside an inactive step) — size it once it becomes visible
+  const r=window.devicePixelRatio||1;
+  st.c.width=w*r; st.c.height=80*r;
+  st.ctx.scale(r,r);
+  st.ctx.strokeStyle='#111';st.ctx.lineWidth=1.8;st.ctx.lineCap='round';st.ctx.lineJoin='round';
+  st.sized=true;
+}
+function clearSig(id){
+  const {c,ctx}=canvases[id];const r=window.devicePixelRatio||1;
+  ctx.clearRect(0,0,c.width/r,c.height/r);canvases[id].has=false;
+  const st=document.getElementById('sig-status-'+id);if(st)st.textContent='Draw signature here / 请在此签名 / Firme aquí';
+}
+['company','employee'].forEach(initCanvas);
+renderProg(0);
+bindTimeAutoFormat();
+</script>
+</body></html>
